@@ -1,0 +1,151 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "LanguageSelectPrompt",
+  "Metadata": {
+    "EntryPointPosition": { "x": 20, "y": 20 },
+    "ActionMetadata": {}
+  },
+  "Actions": [
+    {
+      "Identifier": "LanguageSelectPrompt",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:ap-southeast-1:254652354366:function:vaanisetu",
+        "InvocationTimeLimitSeconds": 8,
+        "InvocationType": "SYNCHRONOUS",
+        "LambdaInvocationAttributes": {
+          "step": "LANGUAGE_SELECT"
+        },
+        "ResponseValidation": { "ResponseType": "JSON" }
+      },
+      "Transitions": {
+        "NextAction": "GetLanguageInput",
+        "Errors": [
+          { "NextAction": "ErrorPlay", "ErrorType": "NoMatchingError" }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "GetLanguageInput",
+      "Type": "GetParticipantInput",
+      "Parameters": {
+        "SSML": "$.External.ssmlText",
+        "InputTimeLimitSeconds": 10,
+        "StoreInput": "False"
+      },
+      "Transitions": {
+        "NextAction": "DispatchStep",
+        "Conditions": [
+          { "NextAction": "DispatchStep", "Condition": { "Operator": "Equals", "Operands": ["1"] } },
+          { "NextAction": "DispatchStep", "Condition": { "Operator": "Equals", "Operands": ["2"] } },
+          { "NextAction": "DispatchStep", "Condition": { "Operator": "Equals", "Operands": ["3"] } },
+          { "NextAction": "DispatchStep", "Condition": { "Operator": "Equals", "Operands": ["4"] } },
+          { "NextAction": "DispatchStep", "Condition": { "Operator": "Equals", "Operands": ["5"] } },
+          { "NextAction": "DispatchStep", "Condition": { "Operator": "Equals", "Operands": ["6"] } }
+        ],
+        "Errors": [
+          { "NextAction": "DispatchStep", "ErrorType": "InputTimeLimitExceeded" },
+          { "NextAction": "DispatchStep", "ErrorType": "NoMatchingCondition" },
+          { "NextAction": "DispatchStep", "ErrorType": "NoMatchingError" }
+        ]
+      }
+    },
+    {
+      "Identifier": "DispatchStep",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:ap-southeast-1:254652354366:function:vaanisetu",
+        "InvocationTimeLimitSeconds": 8,
+        "InvocationType": "SYNCHRONOUS",
+        "LambdaInvocationAttributes": {
+          "step": "$.External.nextStep",
+          "dtmfInput": "$.Attributes.dtmfResult",
+          "speechInput": "$.Attributes.speechResult"
+        },
+        "ResponseValidation": { "ResponseType": "JSON" }
+      },
+      "Transitions": {
+        "NextAction": "PlayAndGetInput",
+        "Errors": [
+          { "NextAction": "ErrorPlay", "ErrorType": "NoMatchingError" }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "PlayAndGetInput",
+      "Type": "GetParticipantInput",
+      "Parameters": {
+        "SSML": "$.External.ssmlText",
+        "InputTimeLimitSeconds": 8,
+        "StoreInput": "False"
+      },
+      "Transitions": {
+        "NextAction": "CheckNextStep",
+        "Conditions": [],
+        "Errors": [
+          { "NextAction": "CheckNextStep", "ErrorType": "InputTimeLimitExceeded" },
+          { "NextAction": "CheckNextStep", "ErrorType": "NoMatchingCondition" },
+          { "NextAction": "CheckNextStep", "ErrorType": "NoMatchingError" }
+        ]
+      }
+    },
+    {
+      "Identifier": "CheckNextStep",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.External.nextStep"
+      },
+      "Transitions": {
+        "NextAction": "DispatchStep",
+        "Conditions": [
+          {
+            "NextAction": "GoodbyePlay",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": ["END_CALL"]
+            }
+          }
+        ],
+        "Errors": [
+          { "NextAction": "DispatchStep", "ErrorType": "NoMatchingCondition" }
+        ]
+      }
+    },
+    {
+      "Identifier": "GoodbyePlay",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Thank you for calling VaaniSetu. Goodbye!"
+      },
+      "Transitions": {
+        "NextAction": "EndFlow",
+        "Errors": [
+          { "NextAction": "EndFlow", "ErrorType": "NoMatchingError" }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "ErrorPlay",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "We are sorry, something went wrong. Please call again. Thank you."
+      },
+      "Transitions": {
+        "NextAction": "EndFlow",
+        "Errors": [
+          { "NextAction": "EndFlow", "ErrorType": "NoMatchingError" }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "EndFlow",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}

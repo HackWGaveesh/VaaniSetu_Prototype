@@ -1,0 +1,23 @@
+{
+  "name": "vaanisetu-infrastructure",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "cdk": "npx aws-cdk",
+    "deploy": "npx aws-cdk deploy --all --require-approval never",
+    "destroy": "npx aws-cdk destroy --all --force",
+    "synth": "npx aws-cdk synth",
+    "diff": "npx aws-cdk diff"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.170.0",
+    "constructs": "^10.3.0",
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.17",
+    "source-map-support": "^0.5.21",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

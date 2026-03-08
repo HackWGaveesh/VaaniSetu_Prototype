@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Env and secrets (never commit)
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Build outputs
+dist/
+build/
+cdk.out/
+.aws-sam/
+*.tsbuildinfo
+
+# Logs and temp
+*.log
+*.swp
+*.swo
+coverage/
+infrastructure/json/
+out.txt
+server-out.txt
+server-err.txt
+api-error.txt
+cwlogs*.json
+agent_action_logs.json
+**/documents-store.json
+lambda-upload-extracted/
+
+# Runtime / generated (do not commit)
+uploads/
+cfn-outputs.json
+*.zip
+form.json
+
+# IDE / editor
+.idea/
+.vscode/
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Optional: uncomment below to track hackathon submission files
+# !*.pptx
+# !*.pdf
+*.pptx
+*.pdf

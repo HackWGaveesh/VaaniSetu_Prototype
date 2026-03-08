@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "Lossless_AI_For_Bharath Docs": {
+            "command": "npx",
+            "args": [
+                "mcp-remote",
+                "https://gitmcp.io/HackWGaveesh/Lossless_AI_For_Bharath"
+            ]
+        }
+    }
+}

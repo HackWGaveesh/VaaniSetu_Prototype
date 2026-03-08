@@ -1,0 +1,28 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "PlayWelcome",
+  "Metadata": {
+    "EntryPointPosition": { "x": 20, "y": 20 },
+    "ActionMetadata": {}
+  },
+  "Actions": [
+    {
+      "Identifier": "PlayWelcome",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Thank you for calling VaaniSetu. Goodbye!"
+      },
+      "Transitions": {
+        "NextAction": "Disconnect",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "Disconnect",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}
